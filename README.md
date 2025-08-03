@@ -165,6 +165,9 @@ Monorepo managed by **Nx** with **pnpm** (Node.js v23):
 ---
 
 ## UX & Interaction Flows
+![Combined Workflow Diagram](sdd.excalidraw.svg)
+
+**Direct link:** [sdd.excalidraw.svg](./sdd.excalidraw.svg)
 
 ### 5.1 Stage 1: Customer Information
 
@@ -186,8 +189,8 @@ flowchart TD
   A[Load State] --> B[Fetch products]
   B --> C[Select product & plan]
   C --> D{Validate}
-  D -- pass --> E[Persist → Next]
-  D -- fail → F[Errors]
+  D -- pass --> E[Persist to Next]
+  D -- fail --> F[Errors]
 ```
 
 ### 5.3 Stage 3: Contract Terms
@@ -200,7 +203,7 @@ flowchart TD
   C -- false --> E[Compute endDate]
   D & E --> F[Display endDate]
   F --> G{Validate}
-  G -- pass → H[Persist → Next]
+  G -- pass --> H[Persist to Next]
 ```
 
 ```mermaid
@@ -210,7 +213,7 @@ flowchart LR
   C --> D[Recompute totals]
   D --> E{Valid?}
   E -- pass --> F[Enable Finalize]
-  F --> G[Click → Spinner]
+  F --> G[Click to Spinner]
   G --> H[SubmitOrder]
   H --> I{Response}
   I -- success --> J[Toast + Redirect]
@@ -363,9 +366,9 @@ mutation SubmitOrder($input: OrderInput!) {
 
 ### Combined Workflow Diagram
 
-![Combined Workflow Diagram](sdd.excalidraw.png)
+![Combined Workflow Diagram](sdd.excalidraw.svg)
 
-**Direct link:** [sdd.excalidraw.png](./sdd.excalidraw.png)
+**Direct link:** [sdd.excalidraw.svg](./sdd.excalidraw.svg)
 
 ---
 
